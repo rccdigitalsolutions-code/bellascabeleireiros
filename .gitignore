@@ -1,0 +1,20 @@
+# Dependencias
+node_modules/
+
+# Variaveis de ambiente (nunca versionar chaves)
+.env
+.env.local
+.env.*.local
+
+# Vercel
+.vercel/
+
+# Sistema
+.DS_Store
+Thumbs.db
+*.log
+npm-debug.log*
+
+# Editores
+.vscode/
+.idea/

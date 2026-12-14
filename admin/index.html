@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel Administrativo | Bella's Cabeleireiros</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#211719">
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body class="admin-corpo">
+
+<!-- ============================ LOGIN ============================ -->
+<div id="tela-login" class="tela-login" hidden>
+  <div class="login-caixa">
+    <img src="/assets/logo-bella-claro.png" alt="Bella's Cabeleireiros" class="login-logo">
+    <h1>Painel Administrativo</h1>
+    <p class="login-sub">Acesso restrito à equipe Bella's Cabeleireiros</p>
+
+    <form id="form-login" novalidate>
+      <div class="campo">
+        <label for="login-email">E-mail</label>
+        <input type="email" id="login-email" autocomplete="username" placeholder="seu@email.com" required>
+      </div>
+      <div class="campo">
+        <label for="login-senha">Senha</label>
+        <input type="password" id="login-senha" autocomplete="current-password" placeholder="Sua senha" required>
+      </div>
+      <div class="login-erro" id="login-erro" role="alert"></div>
+      <button class="btn btn-primario btn-bloco" type="submit" id="botao-entrar">Entrar</button>
+    </form>
+
+    <button class="login-esqueci" type="button" id="botao-esqueci">Esqueci minha senha</button>
+
+    <div class="login-dica">
+      <strong>Primeiro acesso?</strong>
+      O administrador inicial é criado no Supabase:
+      <code>Authentication → Users → Add user</code> e depois execute
+      <code>select public.promover_para_admin('seu@email.com');</code> no SQL Editor.
+    </div>
+
+    <a class="login-voltar" href="/">← Voltar para o site</a>
+  </div>
+</div>
+
+<!-- ============================ APP ============================ -->
+<div id="tela-app" class="admin-app" hidden>
+
+  <aside class="admin-lateral" id="admin-lateral">
+    <div class="admin-marca">
+      <img src="/assets/logo-bella-claro.png" alt="Bella's Cabeleireiros">
+      <span>Painel</span>
+    </div>
+    <nav id="menu-admin" aria-label="Seções do painel"></nav>
+    <div class="admin-lateral-rodape">
+      <a href="/" target="_blank" rel="noopener">Ver site ↗</a>
+      <button type="button" id="botao-sair">Sair da conta</button>
+    </div>
+  </aside>
+
+  <div class="admin-principal">
+    <header class="admin-topo">
+      <button class="admin-hamburguer" id="admin-hamburguer" aria-label="Abrir menu"><span></span><span></span><span></span></button>
+      <div>
+        <h2 id="admin-titulo">Dashboard</h2>
+        <span id="admin-subtitulo">Visão geral do salão</span>
+      </div>
+      <div class="admin-usuario">
+        <span id="admin-email"></span>
+        <button class="btn btn-contorno btn-pequeno" id="botao-sair-topo" type="button">Sair</button>
+      </div>
+    </header>
+
+    <main class="admin-conteudo" id="conteudo-admin">
+      <div class="admin-carregando">Carregando painel...</div>
+    </main>
+  </div>
+</div>
+
+<!-- ============================ MODAL / TOASTS ============================ -->
+<div class="admin-modal" id="admin-modal" role="dialog" aria-modal="true" hidden>
+  <div class="admin-modal-caixa">
+    <div class="admin-modal-topo">
+      <h3 id="admin-modal-titulo">Novo registro</h3>
+      <button type="button" id="admin-modal-fechar" aria-label="Fechar"><svg aria-hidden="true"><use href="#i-x"></use></svg></button>
+    </div>
+    <div class="admin-modal-corpo" id="admin-modal-corpo"></div>
+    <div class="admin-modal-acoes" id="admin-modal-acoes"></div>
+  </div>
+</div>
+
+<div class="toast-estante" id="toasts" aria-live="polite"></div>
+
+<script src="/assets/js/config.js"></script>
+<script src="/assets/js/icones.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="/assets/js/supabase-client.js"></script>
+<script src="/admin/secoes.js"></script>
+<script src="/admin/admin.js"></script>
+</body>
+</html>

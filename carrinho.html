@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+  <title>Carrinho de Compras | Bella's Cabeleireiros - Botucatu/SP</title>
+  <meta name="description" content="Revise os produtos do Bella's Cabeleireiros e envie seu pedido pelo WhatsApp. Retirada no salão ou entrega combinada.">
+  <meta name="robots" content="noindex, follow">
+  <meta name="theme-color" content="#211719">
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/pages.css">
+</head>
+<body>
+
+<a class="somente-leitor" href="#conteudo">Pular para o conteúdo principal</a>
+
+<div class="barra-topo">
+  <div class="container">
+    <span class="barra-topo-promo">
+      <svg aria-hidden="true"><use href="#i-notificacao"></use></svg>
+      <span>Pedidos pelo WhatsApp com retirada no salão</span>
+    </span>
+    <div class="barra-topo-dir">
+      <a class="barra-topo-tel" href="tel:+551438158201">
+        <svg aria-hidden="true"><use href="#i-phone"></use></svg>
+        <span>(14) 3815-8201</span>
+      </a>
+      <div class="barra-topo-redes">
+        <a href="https://www.instagram.com/bellas_cabeleireiros/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg aria-hidden="true"><use href="#i-instagram"></use></svg></a>
+        <a href="https://www.facebook.com/bellascabeleireirabtu/?locale=pt_BR" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg aria-hidden="true"><use href="#i-facebook"></use></svg></a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<header class="cabecalho" id="cabecalho">
+  <div class="container">
+    <a class="logo" href="/" aria-label="Bella's Cabeleireiros - Página inicial">
+      <img src="/assets/logo-bella-claro.png" alt="Bella's Cabeleireiros" width="220" height="52">
+    </a>
+    <nav class="menu" aria-label="Navegação principal">
+      <a href="/#inicio">Início</a>
+      <a href="/#servicos">Serviços</a>
+      <a href="/#profissionais">Profissionais</a>
+      <a href="/#sobre">Sobre Nós</a>
+      <a href="/#galeria">Galeria</a>
+      <a href="/#produtos">Produtos</a>
+      <a href="/#avaliacoes">Avaliações</a>
+      <a href="/#contato">Contato</a>
+    </nav>
+    <div class="cabecalho-acoes">
+      <a class="btn btn-primario btn-pequeno" href="/agendar">Agendar Horário</a>
+      <button class="hamburguer" id="abrir-menu" aria-label="Abrir menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="menu-mobile" id="menu-mobile" role="dialog" aria-modal="true" aria-label="Menu">
+  <div class="menu-mobile-painel">
+    <div class="menu-mobile-topo">
+      <button class="menu-mobile-fechar" id="fechar-menu" aria-label="Fechar menu"><svg aria-hidden="true"><use href="#i-x"></use></svg></button>
+    </div>
+    <nav aria-label="Navegação móvel">
+      <a href="/#inicio">Início</a>
+      <a href="/#servicos">Serviços</a>
+      <a href="/#profissionais">Profissionais</a>
+      <a href="/#sobre">Sobre Nós</a>
+      <a href="/#galeria">Galeria</a>
+      <a href="/#produtos">Produtos</a>
+      <a href="/#avaliacoes">Avaliações</a>
+      <a href="/#contato">Contato</a>
+    </nav>
+    <a class="btn btn-primario" href="/agendar">Agendar Horário</a>
+  </div>
+</div>
+
+<main id="conteudo">
+  <section class="pagina-topo">
+    <div class="container">
+      <div class="migalhas"><a href="/">Início</a><span>/</span><span>Carrinho</span></div>
+      <span class="eyebrow">Loja Bella's</span>
+      <h1>Seu Carrinho</h1>
+      <p>Revise os itens e envie seu pedido para o salão.</p>
+    </div>
+  </section>
+
+  <section class="secao-interna">
+    <div class="container">
+
+      <!-- LISTA DE ITENS + CHECKOUT -->
+      <div id="painel-carrinho">
+        <div class="carrinho-grade">
+
+          <div class="painel">
+            <h2 class="painel-titulo">Itens do pedido</h2>
+            <p class="painel-subtitulo">Ajuste as quantidades antes de finalizar.</p>
+            <div id="lista-itens">
+              <div class="carregando">Carregando carrinho...</div>
+            </div>
+            <div style="margin-top:22px">
+              <a class="btn btn-contorno" href="/#produtos">← Continuar comprando</a>
+            </div>
+          </div>
+
+          <aside class="resumo">
+            <div class="resumo-topo"><h3>Resumo do pedido</h3></div>
+            <div class="resumo-corpo">
+              <div class="totais" id="totais"></div>
+
+              <div class="aviso-entrega">
+                <strong>Frete:</strong> não calculamos frete pelo site.
+                Combine retirada no salão ou entrega pelo WhatsApp.
+              </div>
+
+              <form id="form-checkout" novalidate style="margin-top:22px">
+                <div class="campo">
+                  <label for="pedido-nome">Nome completo *</label>
+                  <input type="text" id="pedido-nome" autocomplete="name" placeholder="Seu nome e sobrenome">
+                  <div class="campo-mensagem" id="erro-pedido-nome"></div>
+                </div>
+
+                <div class="campo">
+                  <label for="pedido-telefone">Telefone / WhatsApp *</label>
+                  <input type="tel" id="pedido-telefone" autocomplete="tel" inputmode="tel" placeholder="(14) 99999-9999">
+                  <div class="campo-mensagem" id="erro-pedido-telefone"></div>
+                </div>
+
+                <div class="campo">
+                  <label for="pedido-email">E-mail <span class="opcional">(opcional)</span></label>
+                  <input type="email" id="pedido-email" autocomplete="email" placeholder="seu@email.com">
+                  <div class="campo-mensagem" id="erro-pedido-email"></div>
+                </div>
+
+                <div class="campo">
+                  <label>Forma de pagamento *</label>
+                  <div class="grupo-radio" id="grupo-pagamento">
+                    <label class="radio-cartao selecionado">
+                      <input type="radio" name="pagamento" value="pix" checked>
+                      <span class="icone-radio"><svg aria-hidden="true"><use href="#i-pix"></use></svg></span>
+                      <span><b>PIX</b><span>Pagamento na retirada ou combinado</span></span>
+                    </label>
+                    <label class="radio-cartao">
+                      <input type="radio" name="pagamento" value="dinheiro">
+                      <span class="icone-radio"><svg aria-hidden="true"><use href="#i-dinheiro"></use></svg></span>
+                      <span><b>Dinheiro</b><span>Informe o valor do troco</span></span>
+                    </label>
+                    <label class="radio-cartao">
+                      <input type="radio" name="pagamento" value="debito">
+                      <span class="icone-radio"><svg aria-hidden="true"><use href="#i-cartao"></use></svg></span>
+                      <span><b>Cartão de débito</b><span>Maquininha no salão</span></span>
+                    </label>
+                    <label class="radio-cartao">
+                      <input type="radio" name="pagamento" value="credito">
+                      <span class="icone-radio"><svg aria-hidden="true"><use href="#i-cartao"></use></svg></span>
+                      <span><b>Cartão de crédito</b><span>Condições combinadas no salão</span></span>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="campo" id="campo-troco" hidden>
+                  <label for="pedido-troco">Precisa de troco para quanto? *</label>
+                  <input type="text" id="pedido-troco" inputmode="decimal" placeholder="Ex.: 100,00">
+                  <div class="campo-mensagem" id="erro-pedido-troco"></div>
+                </div>
+
+                <div class="campo">
+                  <label>Como você quer receber? *</label>
+                  <div class="grupo-radio" id="grupo-entrega">
+                    <label class="radio-cartao selecionado">
+                      <input type="radio" name="entrega" value="retirada" checked>
+                      <span class="icone-radio"><svg aria-hidden="true"><use href="#i-loja"></use></svg></span>
+                      <span><b>Retirar no salão</b><span>Rua Dr. Júlio Prestes, 251 - Alto</span></span>
+                    </label>
+                    <label class="radio-cartao">
+                      <input type="radio" name="entrega" value="entrega">
+                      <span class="icone-radio"><svg aria-hidden="true"><use href="#i-entrega"></use></svg></span>
+                      <span><b>Entrega</b><span>Combinada pelo WhatsApp (sem taxa fixa no site)</span></span>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="campo">
+                  <label for="pedido-observacao">Observação <span class="opcional">(opcional)</span></label>
+                  <textarea id="pedido-observacao" placeholder="Referência do endereço, horário preferido..."></textarea>
+                </div>
+
+                <label class="radio-cartao" for="pedido-consentimento">
+                  <input type="checkbox" id="pedido-consentimento" style="width:18px;height:18px;accent-color:#C75B7A">
+                  <span>
+                    <b>Autorizo o uso dos meus dados *</b>
+                    <span>Conforme a <a href="/politica-de-privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>.</span>
+                  </span>
+                </label>
+                <div class="campo-mensagem" id="erro-pedido-consentimento"></div>
+
+                <button class="btn btn-primario btn-bloco" type="submit" id="finalizar-pedido" style="margin-top:18px">
+                  Finalizar pedido
+                </button>
+              </form>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <!-- COMPROVANTE -->
+      <div id="painel-comprovante" hidden style="display:flex; justify-content:center">
+        <div class="comprovante-caixa">
+          <div class="comprovante-topo">
+            <img src="/assets/logo-bella-claro.png" alt="Bella's Cabeleireiros">
+            <h3>Comprovante de Pedido</h3>
+            <span>Bella's Cabeleireiros · Botucatu/SP</span>
+          </div>
+          <div class="comprovante-corpo" id="comprovante-corpo"></div>
+          <div class="comprovante-rodape">
+            Este comprovante registra um pedido enviado ao salão. O pagamento e a entrega
+            são combinados diretamente com a equipe.
+          </div>
+          <div class="comprovante-acoes">
+            <a class="btn btn-dourado" id="comprovante-zap" href="#" target="_blank" rel="noopener noreferrer">
+              <svg aria-hidden="true"><use href="#i-whatsapp"></use></svg> Enviar pedido no WhatsApp
+            </a>
+            <button class="btn btn-primario" type="button" id="comprovante-imprimir">
+              <svg aria-hidden="true"><use href="#i-baixar"></use></svg> Imprimir
+            </button>
+            <button class="btn btn-contorno larga" type="button" id="comprovante-png">Baixar comprovante em PNG</button>
+            <button class="btn btn-contorno larga" type="button" id="comprovante-novo">Fazer novo pedido</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <div class="container">
+    <div class="rodape-grade">
+      <div>
+        <img class="rodape-logo" src="/assets/logo-bella-claro.png" alt="Bella's Cabeleireiros" width="200" height="58">
+        <p>Mais de 50 anos cuidando da beleza e da autoestima de Botucatu/SP.</p>
+        <div class="rodape-redes">
+          <a href="https://www.instagram.com/bellas_cabeleireiros/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg aria-hidden="true"><use href="#i-instagram"></use></svg></a>
+          <a href="https://www.facebook.com/bellascabeleireirabtu/?locale=pt_BR" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg aria-hidden="true"><use href="#i-facebook"></use></svg></a>
+          <a href="https://wa.me/551438158201" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><svg aria-hidden="true"><use href="#i-whatsapp"></use></svg></a>
+        </div>
+      </div>
+      <div>
+        <h4>Links Rápidos</h4>
+        <ul>
+          <li><a href="/#inicio">Início</a></li>
+          <li><a href="/#servicos">Serviços</a></li>
+          <li><a href="/#profissionais">Profissionais</a></li>
+          <li><a href="/#sobre">Sobre Nós</a></li>
+          <li><a href="/#galeria">Galeria</a></li>
+          <li><a href="/#contato">Contato</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Serviços</h4>
+        <ul>
+          <li><a href="/#servicos">Cortes</a></li>
+          <li><a href="/#servicos">Coloração</a></li>
+          <li><a href="/#servicos">Mechas</a></li>
+          <li><a href="/#servicos">Tratamentos</a></li>
+          <li><a href="/#servicos">Outros serviços</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contato</h4>
+        <div class="rodape-contato-item">
+          <svg aria-hidden="true"><use href="#i-local"></use></svg>
+          <span>Rua Dr. Júlio Prestes, 251 - Alto<br>Botucatu/SP - CEP 18600-220</span>
+        </div>
+        <div class="rodape-contato-item">
+          <svg aria-hidden="true"><use href="#i-phone"></use></svg>
+          <a href="tel:+551438158201">(14) 3815-8201</a>
+        </div>
+        <div class="rodape-contato-item">
+          <svg aria-hidden="true"><use href="#i-relogio"></use></svg>
+          <span>Terça a sábado, das 08h às 18h<br>Domingo e segunda: fechado</span>
+        </div>
+      </div>
+    </div>
+    <div class="rodape-base">
+      <span>© <span id="ano-atual">2026</span> Bella's Cabeleireiros · Botucatu/SP · Todos os direitos reservados.</span>
+      <div class="rodape-base-links">
+        <a href="/politica-de-privacidade.html">Política de Privacidade</a>
+        <a href="/termos-de-uso.html">Termos de Uso</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<a class="zap-flutuante" href="https://wa.me/551438158201" target="_blank" rel="noopener noreferrer" aria-label="Falar no WhatsApp">
+  <svg aria-hidden="true"><use href="#i-whatsapp"></use></svg>
+</a>
+
+<div class="barra-mobile">
+  <a class="agendar" href="/agendar"><svg aria-hidden="true"><use href="#i-calendario"></use></svg> Agendar</a>
+  <a class="zap" href="https://wa.me/551438158201" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-whatsapp"></use></svg> WhatsApp</a>
+</div>
+
+<div class="toast-estante" id="toasts" aria-live="polite"></div>
+
+<script src="/assets/js/config.js"></script>
+<script src="/assets/js/icones.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="/assets/js/supabase-client.js"></script>
+<script src="/assets/js/main.js"></script>
+<script src="/assets/js/cart.js"></script>
+<script src="/assets/js/checkout.js"></script>
+<script src="/assets/js/receipt.js"></script>
+</body>
+</html>

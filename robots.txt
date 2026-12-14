@@ -1,0 +1,10 @@
+# robots.txt - Bella's Cabeleireiros
+# Substitua SEU-DOMINIO.com.br pelo dominio real apos publicar na Vercel.
+
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /api/
+Disallow: /assets/js/config.js
+
+Sitemap: https://SEU-DOMINIO.com.br/sitemap.xml

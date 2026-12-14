@@ -1,0 +1,284 @@
+/* ============================================================================
+   BELLA'S CABELEIREIROS - INTERACOES DO SITE
+   Cabecalho fixo, menu mobile, busca, animacoes de rolagem, lightbox
+   ========================================================================== */
+
+(function () {
+  'use strict';
+
+  const $ = (sel, ctx) => (ctx || document).querySelector(sel);
+  const $$ = (sel, ctx) => Array.from((ctx || document).querySelectorAll(sel));
+
+  /* ------------------------------------------------- CABECALHO FIXO */
+  const cabecalho = $('#cabecalho');
+  const aoRolar = () => {
+    if (cabecalho) cabecalho.classList.toggle('sombra', window.scrollY > 12);
+    destacarMenu();
+  };
+  window.addEventListener('scroll', aoRolar, { passive: true });
+
+  /* ------------------------------------------- MENU MOBILE */
+  const menuMobile = $('#menu-mobile');
+  const btnAbrir = $('#abrir-menu');
+  const btnFechar = $('#fechar-menu');
+
+  function abrirMenu() {
+    menuMobile.classList.add('aberto');
+    btnAbrir.classList.add('aberto');
+    btnAbrir.setAttribute('aria-expanded', 'true');
+    document.body.style.overflow = 'hidden';
+  }
+  function fecharMenu() {
+    menuMobile.classList.remove('aberto');
+    btnAbrir.classList.remove('aberto');
+    btnAbrir.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+  }
+
+  if (btnAbrir) btnAbrir.addEventListener('click', abrirMenu);
+  if (btnFechar) btnFechar.addEventListener('click', fecharMenu);
+  if (menuMobile) {
+    menuMobile.addEventListener('click', e => {
+      if (e.target === menuMobile || e.target.closest('nav a')) fecharMenu();
+    });
+  }
+
+  /* ------------------------------------------- BUSCA */
+  const overlayBusca = $('#busca-overlay');
+  const inputBusca = $('#busca-input');
+  const resultadosBusca = $('#busca-resultados');
+
+  function abrirBusca() {
+    overlayBusca.classList.add('aberto');
+    document.body.style.overflow = 'hidden';
+    setTimeout(() => inputBusca && inputBusca.focus(), 80);
+  }
+  function fecharBusca() {
+    overlayBusca.classList.remove('aberto');
+    document.body.style.overflow = '';
+  }
+
+  $('#abrir-busca')?.addEventListener('click', abrirBusca);
+  $('#fechar-busca')?.addEventListener('click', fecharBusca);
+  overlayBusca?.addEventListener('click', e => {
+    if (e.target === overlayBusca) fecharBusca();
+  });
+
+  const ICONES = {
+    servico: '#i-tesoura',
+    profissional: '#i-usuarios',
+    produto: '#i-sacola',
+    pagina: '#i-seta-dir'
+  };
+
+  function executarBusca(termo) {
+    const t = termo.trim().toLowerCase();
+    if (t.length < 2) {
+      resultadosBusca.innerHTML = '<div class="busca-vazio">Digite para pesquisar em serviços, profissionais e produtos.</div>';
+      return;
+    }
+
+    const dados = window.bellaDados || {};
+    const achados = [];
+
+    (dados.servicos || []).forEach(s => {
+      const alvo = `${s.nome} ${s.descricao || ''} ${s.categoria_nome || ''}`.toLowerCase();
+      if (alvo.includes(t)) {
+        achados.push({
+          tipo: 'servico', titulo: s.nome,
+          sub: s.categoria_nome ? `Serviço · ${s.categoria_nome}` : 'Serviço',
+          href: '#servicos'
+        });
+      }
+    });
+
+    (dados.profissionais || []).forEach(f => {
+      const alvo = `${f.nome} ${f.cargo || ''} ${f.bio || ''}`.toLowerCase();
+      if (alvo.includes(t)) {
+        achados.push({
+          tipo: 'profissional', titulo: f.nome,
+          sub: f.cargo ? `Profissional · ${f.cargo}` : 'Profissional',
+          href: '#profissionais'
+        });
+      }
+    });
+
+    (dados.produtos || []).forEach(p => {
+      const alvo = `${p.nome} ${p.descricao || ''} ${p.categoria_nome || ''}`.toLowerCase();
+      if (alvo.includes(t)) {
+        achados.push({
+          tipo: 'produto', titulo: p.nome,
+          sub: p.categoria_nome ? `Produto · ${p.categoria_nome}` : 'Produto',
+          href: '#produtos'
+        });
+      }
+    });
+
+    const paginas = [
+      { titulo: 'Agendar Horário', sub: 'Página', href: '/agendar' },
+      { titulo: 'Nossos Serviços', sub: 'Seção', href: '#servicos' },
+      { titulo: 'Conheça Nosso Espaço', sub: 'Seção', href: '#galeria' },
+      { titulo: 'Contato e Localização', sub: 'Seção', href: '#contato' },
+      { titulo: 'O Que Nossas Clientes Dizem', sub: 'Seção', href: '#avaliacoes' }
+    ];
+    paginas.forEach(p => {
+      if (`${p.titulo} ${p.sub}`.toLowerCase().includes(t)) achados.push({ tipo: 'pagina', ...p });
+    });
+
+    if (!achados.length) {
+      resultadosBusca.innerHTML = `<div class="busca-vazio">Nada encontrado para “${window.bellaUtil.escapar(termo)}”.</div>`;
+      return;
+    }
+
+    resultadosBusca.innerHTML = achados.slice(0, 12).map(a => `
+      <a class="busca-resultado" href="${a.href}" role="option">
+        <span class="busca-resultado-icone"><svg aria-hidden="true"><use href="${ICONES[a.tipo] || '#i-seta-dir'}"></use></svg></span>
+        <span>
+          <b>${window.bellaUtil.escapar(a.titulo)}</b>
+          <span>${window.bellaUtil.escapar(a.sub)}</span>
+        </span>
+      </a>
+    `).join('');
+
+    $$('.busca-resultado', resultadosBusca).forEach(el => {
+      el.addEventListener('click', () => setTimeout(fecharBusca, 60));
+    });
+  }
+
+  let timerBusca;
+  inputBusca?.addEventListener('input', e => {
+    clearTimeout(timerBusca);
+    timerBusca = setTimeout(() => executarBusca(e.target.value), 220);
+  });
+
+  /* ------------------------------------------------- TECLAS (ESC) */
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      fecharBusca();
+      fecharMenu();
+      fecharLightbox();
+    }
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      abrirBusca();
+    }
+  });
+
+  /* ------------------------------------------- ANIMACAO AO ROLAR */
+  const observador = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visivel');
+        observador.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+  function observarReveal() {
+    $$('.reveal:not(.visivel)').forEach(el => observador.observe(el));
+  }
+  window.observarReveal = observarReveal;
+  document.addEventListener('DOMContentLoaded', observarReveal);
+
+  /* ------------------------------------------- MENU ATIVO */
+  const secoes = $$('main section[id]');
+  const linksMenu = $$('.menu a[href^="#"]');
+
+  function destacarMenu() {
+    let atual = 'inicio';
+    const limite = window.scrollY + 160;
+    secoes.forEach(sec => {
+      if (sec.offsetTop <= limite) atual = sec.id;
+    });
+    linksMenu.forEach(a => {
+      a.classList.toggle('ativo', a.getAttribute('href') === `#${atual}`);
+    });
+  }
+
+  /* ------------------------------------------- LIGHTBOX */
+  const lightbox = $('#lightbox');
+  const lbImg = $('#lightbox-img');
+  const lbLegenda = $('#lightbox-legenda');
+  let lbItens = [];
+  let lbIndice = 0;
+
+  function abrirLightbox(itens, indice) {
+    lbItens = itens;
+    lbIndice = indice;
+    mostrarLightbox();
+    lightbox.classList.add('aberto');
+    document.body.style.overflow = 'hidden';
+  }
+  function mostrarLightbox() {
+    const item = lbItens[lbIndice];
+    if (!item) return;
+    lbImg.src = item.url;
+    lbImg.alt = item.alt || item.titulo || 'Imagem do salão';
+    lbLegenda.innerHTML = item.titulo
+      ? `<b>${window.bellaUtil.escapar(item.titulo)}</b>${item.descricao ? `<span>${window.bellaUtil.escapar(item.descricao)}</span>` : ''}`
+      : '';
+  }
+  function fecharLightbox() {
+    if (!lightbox || !lightbox.classList.contains('aberto')) return;
+    lightbox.classList.remove('aberto');
+    document.body.style.overflow = '';
+  }
+  function navegarLightbox(passo) {
+    if (!lbItens.length) return;
+    lbIndice = (lbIndice + passo + lbItens.length) % lbItens.length;
+    mostrarLightbox();
+  }
+
+  window.BellaLightbox = { abrir: abrirLightbox };
+
+  $('#lightbox-fechar')?.addEventListener('click', fecharLightbox);
+  $('#lightbox-anterior')?.addEventListener('click', () => navegarLightbox(-1));
+  $('#lightbox-proximo')?.addEventListener('click', () => navegarLightbox(1));
+  lightbox?.addEventListener('click', e => {
+    if (e.target === lightbox) fecharLightbox();
+  });
+
+  /* ------------------------------------------- SLIDER DO HERO */
+  const btnAnterior = $('#hero-anterior');
+  const btnProximo = $('#hero-proximo');
+
+  btnAnterior?.addEventListener('click', () => window.BellaHero?.anterior());
+  btnProximo?.addEventListener('click', () => window.BellaHero?.proximo());
+
+  /* ------------------------------------------- LINKS DE WHATSAPP */
+  function aplicarLinksZap(numero) {
+    const alvo = window.bellaUtil.digitos(numero) || '';
+    if (!alvo) return;
+    const normalizado = alvo.startsWith('55') ? alvo : `55${alvo}`;
+    const url = `https://wa.me/${normalizado}`;
+    ['zap-flutuante', 'zap-mobile', 'btn-zap'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.href = url;
+    });
+    const tel = `+${normalizado}`;
+    ['barra-telefone', 'btn-ligar', 'rodape-telefone'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.href = `tel:${tel}`;
+    });
+    const zapMobile = document.getElementById('zap-mobile');
+    if (zapMobile) {
+      zapMobile.href = `${url}?text=${encodeURIComponent('Olá! Vim pelo site da Bella\'s Cabeleireiros e gostaria de mais informações.')}`;
+    }
+    $$('a[href^="tel:"]').forEach(a => {
+      if (a.id === 'barra-telefone' || a.id === 'btn-ligar' || a.id === 'rodape-telefone') return;
+      a.href = `tel:${tel}`;
+    });
+  }
+  window.BellaZap = aplicarLinksZap;
+
+  /* ------------------------------------------- ROLAGEM SUAVE */
+  document.addEventListener('click', e => {
+    const link = e.target.closest('a[href^="#"]');
+    if (!link) return;
+    const alvo = document.querySelector(link.getAttribute('href'));
+    if (!alvo) return;
+    e.preventDefault();
+    alvo.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    history.replaceState(null, '', link.getAttribute('href'));
+  });
+})();
