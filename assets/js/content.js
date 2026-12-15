@@ -541,6 +541,9 @@
       return;
     }
 
+    // a secao vem com "hidden" no HTML: libera quando ha avaliacoes reais
+    document.getElementById('avaliacoes')?.removeAttribute('hidden');
+
     grade.innerHTML = avaliacoes.map(a => {
       const iniciais = a.nome.split(' ').map(p => p[0]).slice(0, 2).join('').toUpperCase();
       const avatar = a.foto_url

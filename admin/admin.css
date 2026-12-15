@@ -535,6 +535,18 @@
 .upload-imagem .previa img { width: 100%; height: 100%; object-fit: cover; }
 .upload-imagem .previa svg { width: 30px; height: 30px; }
 .upload-imagem .acoes-upload { display: grid; gap: 8px; }
+.upload-imagem .acoes-upload .ajuda { grid-column: 1 / -1; }
+.link-imagem {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid var(--borda, #E7D3D9);
+  border-radius: 10px;
+  font-size: .85rem;
+  font-family: inherit;
+  background: #fff;
+  color: var(--texto, #211719);
+}
+.link-imagem:focus { outline: 2px solid var(--rosa-queimado, #C75B7A); outline-offset: 1px; }
 
 .lista-checkbox {
   display: grid;

@@ -279,6 +279,6 @@
     if (!alvo) return;
     e.preventDefault();
     alvo.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    history.replaceState(null, '', link.getAttribute('href'));
+    // a URL permanece limpa: sem gravar o # da secao, um reload volta ao topo
   });
 })();

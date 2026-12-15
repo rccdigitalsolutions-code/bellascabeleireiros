@@ -491,12 +491,17 @@
                 dados.slug = slugificar(dados.nome);
               }
 
-              // upload pendente de imagem
+              // upload de imagem: arquivo escolhido substitui o link digitado
               for (const c of campos.filter(x => x.tipo === 'image')) {
-                const pendente = $(`[data-upload-pendente="${c.campo}"]`);
-                if (pendente && pendente.files && pendente.files[0]) {
-                  const r = await U.enviarImagem(c.bucket, pendente.files[0], 'admin');
+                const arquivo = $(`[data-upload="${c.campo}"]`)?.files?.[0];
+                if (!arquivo) continue;
+                try {
+                  const r = await U.enviarImagem(c.bucket, arquivo, 'admin');
                   dados[c.campo] = r.url;
+                  const campoLink = $(`[data-campo="${c.campo}"]`);
+                  if (campoLink) campoLink.value = r.url;
+                } catch (erroUpload) {
+                  throw new Error(`Não foi possível enviar a imagem: ${erroUpload?.message || erroUpload}. Verifique se o arquivo é PNG/JPG e tente novamente.`);
                 }
               }
 
@@ -540,17 +545,29 @@
       ]
     );
 
-    // liga os uploads de imagem
+    // liga os uploads de imagem (arquivo) e o campo de link
     campos.filter(c => c.tipo === 'image').forEach(c => {
       const input = $(`[data-upload="${c.campo}"]`);
+      const previa = $(`[data-previa="${c.campo}"]`);
+      const campoLink = $(`[data-campo="${c.campo}"]`);
+
       input?.addEventListener('change', () => {
         const arquivo = input.files && input.files[0];
-        if (!arquivo) return;
-        const previa = $(`[data-previa="${c.campo}"]`);
+        if (!arquivo || !previa) return;
         previa.innerHTML = '';
         const img = document.createElement('img');
         img.src = URL.createObjectURL(arquivo);
         previa.appendChild(img);
+      });
+
+      // link digitado: mostra a previa e descarta eventual arquivo escolhido
+      campoLink?.addEventListener('change', () => {
+        const url = campoLink.value.trim();
+        if (input) input.value = '';
+        if (!previa) return;
+        previa.innerHTML = url
+          ? `<img src="${escapar(url)}" alt="">`
+          : '<svg aria-hidden="true"><use href="#i-brilho"></use></svg>';
       });
     });
   }
@@ -618,13 +635,14 @@
             </span>
             <div class="acoes-upload">
               <label class="btn btn-contorno btn-pequeno" style="cursor:pointer">
-                Escolher imagem
+                Enviar arquivo
                 <input type="file" accept="image/*" data-upload="${c.campo}" style="display:none">
               </label>
-              <span class="ajuda">PNG ou JPG. Enviado ao salvar.</span>
+              <input type="url" class="link-imagem" data-campo="${c.campo}" value="${escapar(v || '')}"
+                placeholder="https://... (ou cole o link da imagem)" spellcheck="false">
+              <span class="ajuda">Envie um PNG/JPG <b>ou</b> cole um link da imagem da web. O arquivo enviado substitui o link.</span>
             </div>
           </div>${ajuda}
-          <input type="hidden" data-campo="${c.campo}" value="${escapar(v || '')}">
         </div>`;
 
       case 'color':
