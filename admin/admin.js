@@ -1626,7 +1626,9 @@
           <div class="admin-campo campo-completo"><label>Descrição</label><textarea id="g-desc" rows="3">${escapar(g.descricao || '')}</textarea></div>
           <div class="admin-campo"><label>Ativa</label>
             <label class="admin-check"><input type="checkbox" id="g-ativo" ${g.ativo ? 'checked' : ''}> Exibir no site</label></div>
-        </div>`, [
+        </div>
+        <div class="ajuda" style="margin-top:14px">Esta janela cadastra os <b>dados da galeria</b> (título, tipo, ordem).
+          Para <b>adicionar as fotos</b>, feche esta janela e clique no botão <b>Imagens</b> na linha da galeria.</div>`, [
         { rotulo: 'Cancelar', classe: 'btn-contorno', aoClicar: fecharModal },
         {
           rotulo: 'Salvar', classe: 'btn btn-primario', aoClicar: async () => {
@@ -1722,9 +1724,11 @@
                 <span class="previa" data-previa="img">${i.imagem_url ? `<img src="${escapar(i.imagem_url)}">` : '<svg aria-hidden="true"><use href="#i-brilho"></use></svg>'}</span>
                 <div class="acoes-upload">
                   <label class="btn btn-contorno btn-pequeno" style="cursor:pointer">
-                    Escolher imagem <input type="file" accept="image/*" id="i-arquivo" style="display:none">
+                    Enviar arquivo <input type="file" accept="image/*" id="i-arquivo" style="display:none">
                   </label>
-                  <span class="ajuda">PNG ou JPG, enviada ao salvar.</span>
+                  <input type="url" class="link-imagem" id="i-link" value="${escapar(i.imagem_url || '')}"
+                    placeholder="https://... (ou cole o link da imagem)" spellcheck="false">
+                  <span class="ajuda">Envie um PNG/JPG <b>ou</b> cole um link da web. O arquivo enviado substitui o link.</span>
                 </div>
               </div>
             </div>
@@ -1738,11 +1742,25 @@
               const botao = $$('#admin-modal-acoes .btn')[1];
               botao.disabled = true;
               try {
+                const link = $('#i-link').value.trim();
+                if (!linkImagemValido(link)) {
+                  toast('Link da imagem inválido. Cole um endereço começando com https:// ou apague o campo.', 'erro');
+                  botao.disabled = false;
+                  return;
+                }
+
                 const arquivo = $('#i-arquivo').files[0];
                 let url = i.imagem_url;
                 if (arquivo) {
-                  const r = await U.enviarImagem('galeria', arquivo, galeriaAtiva.slug || 'galeria');
-                  url = r.url;
+                  try {
+                    const r = await U.enviarImagem('galeria', arquivo, galeriaAtiva.slug || 'galeria');
+                    url = r.url;
+                    $('#i-link').value = r.url;
+                  } catch (erroUpload) {
+                    throw new Error(`Não foi possível enviar a imagem: ${erroUpload?.message || erroUpload}. Verifique se o arquivo é PNG/JPG.`);
+                  }
+                } else if (link) {
+                  url = link;
                 }
                 const dados = {
                   galeria_id: galeriaAtiva.id,
@@ -1778,6 +1796,17 @@
           const img = document.createElement('img');
           img.src = URL.createObjectURL(arquivo);
           previa.appendChild(img);
+        });
+
+        // link digitado: mostra a previa e descarta eventual arquivo escolhido
+        $('#i-link')?.addEventListener('change', e => {
+          const url = e.target.value.trim();
+          $('#i-arquivo').value = '';
+          const previa = $('[data-previa="img"]');
+          if (!previa) return;
+          previa.innerHTML = url
+            ? `<img src="${escapar(url)}" alt="">`
+            : '<svg aria-hidden="true"><use href="#i-brilho"></use></svg>';
         });
       }
     }
