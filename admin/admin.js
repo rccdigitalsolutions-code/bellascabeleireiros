@@ -33,6 +33,31 @@
   }
 
   /* ======================================================================
+     CAMPOS DE LINK DE IMAGEM
+     - ao focar, seleciona o conteudo todo (evita colar no meio do valor antigo)
+     - ao colar, substitui o valor inteiro pelo link copiado
+     ==================================================================== */
+  document.addEventListener('focusin', e => {
+    if (e.target.classList?.contains('link-imagem')) e.target.select();
+  });
+
+  document.addEventListener('paste', e => {
+    if (!e.target.classList?.contains('link-imagem')) return;
+    e.preventDefault();
+    e.target.value = (e.clipboardData?.getData('text') || '').trim();
+    e.target.dispatchEvent(new Event('change', { bubbles: true }));
+  });
+
+  /* Aceita vazio (foto padrao), https://... ou caminho /... sem URL misturada */
+  function linkImagemValido(valor) {
+    const v = String(valor || '').trim();
+    if (!v) return true;
+    if (/^https?:\/\/\S+$/.test(v)) return true;
+    if (/^\/\S+$/.test(v) && !/https?:/i.test(v)) return true;
+    return false;
+  }
+
+  /* ======================================================================
      MODAL
      ==================================================================== */
   const modal = $('#admin-modal');
@@ -485,6 +510,16 @@
             try {
               const dados = lerFormulario(campos, registro);
               if (!dados) { botao.disabled = false; return; }
+
+              // valida links de imagem digitados (evita valor colado no meio de outro)
+              const linkRuim = campos.filter(x => x.tipo === 'image')
+                .map(c => ({ c, v: String(dados[c.campo] ?? '').trim() }))
+                .find(x => !linkImagemValido(x.v));
+              if (linkRuim) {
+                toast(`Link da imagem "${linkRuim.c.rotulo}" inválido. Cole um endereço começando com https:// ou apague o campo.`, 'erro');
+                botao.disabled = false;
+                return;
+              }
 
               // slug automatico
               if (campos.some(c => c.campo === 'slug') && !dados.slug && dados.nome) {
@@ -983,6 +1018,16 @@
     $('#salvar-empresa')?.addEventListener('click', async () => {
       const btn = $('#salvar-empresa');
       btn.disabled = true;
+
+      // valida as fotos antes de salvar
+      const fotoRuim = ['sobre_imagem_1', 'sobre_imagem_2']
+        .map(c => ({ c, v: ($(`[data-c="${c}"]`)?.value || '').trim() }))
+        .find(x => !linkImagemValido(x.v));
+      if (fotoRuim) {
+        toast('Link de foto inválido. Cole um endereço começando com https:// ou apague o campo para usar a foto padrão.', 'erro');
+        btn.disabled = false;
+        return;
+      }
 
       const dados = {};
       $$('[data-c]').forEach(el => {
