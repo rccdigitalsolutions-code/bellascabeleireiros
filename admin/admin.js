@@ -842,6 +842,26 @@
     const horarios = Array.isArray(cfg.horarios) ? cfg.horarios : [];
     const diferenciais = Array.isArray(cfg.sobre_diferenciais) ? cfg.sobre_diferenciais : [];
 
+    /* campo de foto: envia arquivo OU cola um link da web */
+    const fotoCampo = (campo, rotulo, ajuda) => `
+      <div class="admin-campo">
+        <label>${rotulo}</label>
+        <div class="upload-imagem">
+          <span class="previa" data-previa="${campo}">
+            ${cfg[campo] ? `<img src="${escapar(cfg[campo])}" alt="">` : '<svg aria-hidden="true"><use href="#i-brilho"></use></svg>'}
+          </span>
+          <div class="acoes-upload">
+            <label class="btn btn-contorno btn-pequeno" style="cursor:pointer">
+              Enviar arquivo
+              <input type="file" accept="image/*" data-upload="${campo}" style="display:none">
+            </label>
+            <input type="url" class="link-imagem" data-c="${campo}" value="${escapar(cfg[campo] || '')}"
+              placeholder="https://... (ou cole o link da imagem)" spellcheck="false">
+            <span class="ajuda">${ajuda}</span>
+          </div>
+        </div>
+      </div>`;
+
     alvo.innerHTML = `
       <div class="cartao-admin">
         <div class="cartao-topo">
@@ -876,6 +896,13 @@
             <label>Sobre nós — texto</label>
             <textarea data-c="sobre_texto" rows="6">${escapar(cfg.sobre_texto || '')}</textarea>
             <div class="ajuda">Use uma linha em branco para separar parágrafos.</div>
+          </div>
+          <div class="admin-campo campo-completo">
+            <label>Sobre nós — fotos exibidas na seção</label>
+            <div class="grade-fotos-empresa">
+              ${fotoCampo('sobre_imagem_1', 'Foto 1 (ao lado do texto)', 'PNG/JPG ou link da web. Deixe em branco para usar a foto padrão.')}
+              ${fotoCampo('sobre_imagem_2', 'Foto 2 (destaque)', 'PNG/JPG ou link da web. Deixe em branco para usar a foto padrão.')}
+            </div>
           </div>
           <div class="admin-campo campo-completo">
             <label>Diferenciais (um por linha)</label>
@@ -928,6 +955,31 @@
       });
     });
 
+    // previa das fotos: arquivo escolhido ou link digitado
+    ['sobre_imagem_1', 'sobre_imagem_2'].forEach(campo => {
+      const input = $(`[data-upload="${campo}"]`);
+      const previa = $(`[data-previa="${campo}"]`);
+      const campoLink = $(`[data-c="${campo}"]`);
+
+      input?.addEventListener('change', () => {
+        const arquivo = input.files && input.files[0];
+        if (!arquivo || !previa) return;
+        previa.innerHTML = '';
+        const img = document.createElement('img');
+        img.src = URL.createObjectURL(arquivo);
+        previa.appendChild(img);
+      });
+
+      campoLink?.addEventListener('change', () => {
+        const url = campoLink.value.trim();
+        if (input) input.value = '';
+        if (!previa) return;
+        previa.innerHTML = url
+          ? `<img src="${escapar(url)}" alt="">`
+          : '<svg aria-hidden="true"><use href="#i-brilho"></use></svg>';
+      });
+    });
+
     $('#salvar-empresa')?.addEventListener('click', async () => {
       const btn = $('#salvar-empresa');
       btn.disabled = true;
@@ -952,6 +1004,20 @@
         .split('\n').map(s => s.trim()).filter(Boolean);
 
       try {
+        // envia as fotos escolhidas (arquivo substitui o link digitado)
+        for (const campo of ['sobre_imagem_1', 'sobre_imagem_2']) {
+          const arquivo = $(`[data-upload="${campo}"]`)?.files?.[0];
+          if (!arquivo) continue;
+          try {
+            const r = await U.enviarImagem('banners', arquivo, 'sobre');
+            dados[campo] = r.url;
+            const inp = $(`[data-c="${campo}"]`);
+            if (inp) inp.value = r.url;
+          } catch (erroUpload) {
+            throw new Error(`Não foi possível enviar a foto: ${erroUpload?.message || erroUpload}. Verifique se o arquivo é PNG/JPG.`);
+          }
+        }
+
         const { error } = await window.SB.from('configuracoes_empresa').update(dados).eq('id', cfg.id);
         if (error) throw new Error(error.message);
         toast('Configurações salvas.', 'sucesso');

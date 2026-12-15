@@ -547,6 +547,11 @@
   color: var(--texto, #211719);
 }
 .link-imagem:focus { outline: 2px solid var(--rosa-queimado, #C75B7A); outline-offset: 1px; }
+.grade-fotos-empresa {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 20px;
+}
 
 .lista-checkbox {
   display: grid;
