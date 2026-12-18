@@ -246,30 +246,40 @@
   btnProximo?.addEventListener('click', () => window.BellaHero?.proximo());
 
   /* ------------------------------------------- LINKS DE WHATSAPP */
-  function aplicarLinksZap(numero) {
+  /* Aplica o WhatsApp oficial em TODOS os botoes wa.me da pagina,
+     preservando a mensagem (?text=) ja montada. O telefone para LIGAR
+     (tel:) usa o fixo da empresa, que e o numero exibido no site. */
+  function aplicarLinksZap(numero, telefone) {
     const alvo = window.bellaUtil.digitos(numero) || '';
-    if (!alvo) return;
-    const normalizado = alvo.startsWith('55') ? alvo : `55${alvo}`;
-    const url = `https://wa.me/${normalizado}`;
-    ['zap-flutuante', 'zap-mobile', 'btn-zap'].forEach(id => {
-      const el = document.getElementById(id);
-      if (el) el.href = url;
-    });
-    const tel = `+${normalizado}`;
-    ['barra-telefone', 'btn-ligar', 'rodape-telefone'].forEach(id => {
-      const el = document.getElementById(id);
-      if (el) el.href = `tel:${tel}`;
-    });
-    const zapMobile = document.getElementById('zap-mobile');
-    if (zapMobile) {
-      zapMobile.href = `${url}?text=${encodeURIComponent('Olá! Vim pelo site da Bella\'s Cabeleireiros e gostaria de mais informações.')}`;
+    if (alvo) {
+      const normalizado = alvo.startsWith('55') ? alvo : `55${alvo}`;
+      const url = `https://wa.me/${normalizado}`;
+      $$('a[href*="wa.me"]:not([data-zap-cliente])').forEach(a => {
+        const href = a.getAttribute('href') || '';
+        const q = href.indexOf('?') >= 0 ? href.slice(href.indexOf('?')) : '';
+        a.href = url + q;
+      });
+      const zapMobile = document.getElementById('zap-mobile');
+      if (zapMobile && !zapMobile.href.includes('?text=')) {
+        zapMobile.href = `${url}?text=${encodeURIComponent('Olá! Vim pelo site da Bella\'s Cabeleireiros e gostaria de mais informações.')}`;
+      }
     }
-    $$('a[href^="tel:"]').forEach(a => {
-      if (a.id === 'barra-telefone' || a.id === 'btn-ligar' || a.id === 'rodape-telefone') return;
-      a.href = `tel:${tel}`;
-    });
+
+    const telDigitos = window.bellaUtil.digitos(telefone);
+    if (telDigitos) {
+      const tel = `+${telDigitos.startsWith('55') ? telDigitos : `55${telDigitos}`}`;
+      $$('a[href^="tel:"]').forEach(a => { a.href = `tel:${tel}`; });
+    }
   }
   window.BellaZap = aplicarLinksZap;
+
+  /* ja aplica se o numero ja veio do banco e aplica quando ele chegar */
+  if (window.BELLA_ZAP && window.BELLA_ZAP.numero) {
+    aplicarLinksZap(window.BELLA_ZAP.numero, window.BELLA_ZAP.telefone);
+  }
+  window.bellaZapPronto?.then(n => {
+    if (n) aplicarLinksZap(n, window.BELLA_ZAP.telefone);
+  });
 
   /* ------------------------------------------- ROLAGEM SUAVE */
   document.addEventListener('click', e => {

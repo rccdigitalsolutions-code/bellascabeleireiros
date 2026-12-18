@@ -78,16 +78,31 @@
     const { pedido, itens } = c;
     const linhas = itens.map(i => `• ${i.nome_produto} — ${i.quantidade}x ${U.moeda(i.preco_unitario)} = ${U.moeda(i.subtotal)}`);
 
-    const texto = [
+    const pagamento = (FORMAS[pedido.forma_pagamento] || pedido.forma_pagamento) +
+      (pedido.forma_pagamento === 'dinheiro' && pedido.troco_para ? ` (troco para ${U.moeda(pedido.troco_para)})` : '');
+    const entrega = ENTREGAS[pedido.modalidade_entrega] || pedido.modalidade_entrega;
+
+    // usa a mensagem personalizada do painel (secao WhatsApp) quando existir
+    const modeloZap = U.preencher(window.BELLA_ZAP?.msgPedido, {
+      numero: pedido.numero_pedido,
+      nome: pedido.cliente_nome,
+      telefone: pedido.cliente_telefone,
+      itens: linhas.join('\n'),
+      total: U.moeda(pedido.total),
+      pagamento,
+      entrega,
+      observacao: pedido.observacao || ''
+    });
+
+    const texto = modeloZap || [
       'Olá! Gostaria de fazer este pedido pela Bella\'s Cabeleireiros:',
       '',
       `Pedido: ${pedido.numero_pedido}`,
       ...linhas,
       '',
       `Total: ${U.moeda(pedido.total)}`,
-      `Pagamento: ${FORMAS[pedido.forma_pagamento] || pedido.forma_pagamento}` +
-        (pedido.forma_pagamento === 'dinheiro' && pedido.troco_para ? ` (troco para ${U.moeda(pedido.troco_para)})` : ''),
-      `Recebimento: ${ENTREGAS[pedido.modalidade_entrega] || pedido.modalidade_entrega}`,
+      `Pagamento: ${pagamento}`,
+      `Recebimento: ${entrega}`,
       '',
       `Nome: ${pedido.cliente_nome}`,
       `Telefone: ${pedido.cliente_telefone}`,

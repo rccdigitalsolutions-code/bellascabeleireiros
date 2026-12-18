@@ -68,7 +68,7 @@
       const rodape = $('#rodape-telefone');
       if (rodape) rodape.textContent = cfg.telefone;
     }
-    if (cfg.whatsapp) window.BellaZap?.(cfg.whatsapp);
+    if (cfg.whatsapp) window.BellaZap?.(cfg.whatsapp, cfg.telefone);
 
     if (cfg.instagram_url || cfg.facebook_url) {
       const montarRedes = (alvo, classe) => {

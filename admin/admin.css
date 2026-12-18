@@ -700,6 +700,23 @@
 .usuario-info span { font-size: .8rem; color: var(--cinza, #756B6E); }
 
 /* --------------------------------------------------------------- TOAST */
+/* Estante fixa no canto superior: sem isso o aviso fica no fim do documento,
+   fora da tela, e o usuario nao ve a mensagem de "salvo com sucesso". */
+.toast-estante {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  left: auto;
+  bottom: auto;
+  transform: none;
+  z-index: 1200;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: flex-end;
+  pointer-events: none;
+  width: min(92vw, 420px);
+}
 .toast {
   background: var(--preto, #211719);
   color: #fff;

@@ -556,7 +556,19 @@
     $('#detalhe-sucesso').innerHTML = linhas.map(([rot, val]) =>
       `<div><span>${U.escapar(rot)}</span><b>${U.escapar(val)}</b></div>`).join('');
 
-    const msg = [
+    // usa a mensagem personalizada do painel (secao WhatsApp) quando existir
+    const modeloZap = U.preencher(window.BELLA_ZAP?.msgAgendamento, {
+      codigo,
+      servico: r.servico,
+      profissional: r.profissional,
+      data: U.dataExtenso(r.data),
+      horario: r.horario,
+      nome: S.cliente.nome,
+      telefone: S.cliente.telefone,
+      observacao: S.cliente.observacao || ''
+    });
+
+    const msg = modeloZap || [
       'Olá! Acabei de fazer um agendamento no site da Bella\'s Cabeleireiros:',
       '',
       `Código: ${codigo}`,

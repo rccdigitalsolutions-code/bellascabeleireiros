@@ -37,6 +37,48 @@
 })();
 
 /* ---------------------------------------------------------------------------
+   WHATSAPP OFICIAL (carregado do banco em todas as paginas)
+   ----------------------------------------------------------------------------
+   Fonte de verdade: secao "WhatsApp" do painel (configuracoes_whatsapp).
+   Se estiver desativada ou vazia, usa o campo WhatsApp das Configuracoes da
+   Empresa. So em ultimo caso cai para o valor fixo de config.js.
+   ------------------------------------------------------------------------- */
+window.BELLA_ZAP = { numero: null, msgAgendamento: '', msgPedido: '' };
+
+window.bellaZapPronto = (async function () {
+  if (!window.SB) return null;
+  try {
+    const [zap, empresa] = await Promise.all([
+      window.SB.from('configuracoes_whatsapp')
+        .select('numero, ativo, mensagem_agendamento, mensagem_pedido').limit(1),
+      window.SB.from('configuracoes_empresa').select('whatsapp, telefone').limit(1)
+    ]);
+
+    const cfgZap = zap.data && zap.data[0];
+    const cfgEmpresa = empresa.data && empresa.data[0];
+
+    let numero = '';
+    if (cfgZap && cfgZap.ativo && cfgZap.numero) numero = cfgZap.numero;
+    else if (cfgEmpresa && cfgEmpresa.whatsapp) numero = cfgEmpresa.whatsapp;
+
+    const digitos = String(numero || '').replace(/\D/g, '');
+    if (!digitos) return null;
+
+    window.BELLA_ZAP.numero = digitos.startsWith('55') ? digitos : `55${digitos}`;
+    window.BELLA_ZAP.telefone = (cfgEmpresa && cfgEmpresa.telefone) || null;
+    window.BELLA_ZAP.msgAgendamento = (cfgZap && cfgZap.mensagem_agendamento) || '';
+    window.BELLA_ZAP.msgPedido = (cfgZap && cfgZap.mensagem_pedido) || '';
+
+    // aplica nos botoes da pagina (main.js pode ainda nao ter carregado)
+    window.BellaZap?.(window.BELLA_ZAP.numero, window.BELLA_ZAP.telefone);
+    return window.BELLA_ZAP.numero;
+  } catch (e) {
+    console.warn('[Bella] Nao foi possivel ler o numero de WhatsApp:', e?.message || e);
+    return null;
+  }
+})();
+
+/* ---------------------------------------------------------------------------
    Helpers compartilhados do site
    ------------------------------------------------------------------------- */
 window.bellaUtil = {
@@ -164,12 +206,25 @@ window.bellaUtil = {
 
   /* Monta o link wa.me com mensagem preenchida */
   linkWhatsApp(numero, mensagem) {
-    const alvo = window.bellaUtil.digitos(numero) || window.bellaUtil.digitos(
-      (window.BELLA_CONFIG || {}).WHATSAPP_NUMERO
-    );
+    const alvo = window.bellaUtil.digitos(numero)
+      || (window.BELLA_ZAP || {}).numero
+      || window.bellaUtil.digitos(
+        (window.BELLA_CONFIG || {}).WHATSAPP_NUMERO
+      );
     const base = alvo.startsWith('55') ? alvo : `55${alvo}`;
     const texto = encodeURIComponent(mensagem || '');
     return `https://wa.me/${base}${texto ? `?text=${texto}` : ''}`;
+  },
+
+  /* Preenche os marcadores {chave} de uma mensagem template.
+     Retorna string vazia se nao houver template (o chamador usa o texto padrao). */
+  preencher(modelo, valores) {
+    const tpl = String(modelo || '').trim();
+    if (!tpl) return '';
+    return tpl.replace(/\{(\w+)\}/g, (marca, chave) => {
+      const v = valores && valores[chave];
+      return v === undefined || v === null || v === '' ? marca : String(v);
+    });
   },
 
   /* Escapa HTML para exibir dados vindos do banco com seguranca */

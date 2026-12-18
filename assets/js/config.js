@@ -15,7 +15,9 @@ window.BELLA_CONFIG = {
   SUPABASE_PUBLISHABLE_KEY: 'sb_publishable_Dhf2V-lCk--z8dMAucKgHQ_ukUTZwAz',
 
   // Numero do WhatsApp do salao no formato internacional (apenas digitos)
-  WHATSAPP_NUMERO: '551438158201',
+  // Usado apenas como ultimo recurso quando o banco esta indisponivel.
+  // O numero oficial e o cadastrado no painel (secao WhatsApp).
+  WHATSAPP_NUMERO: '5514996712093',
 
   // Identificacao do estabelecimento (usada em comprovantes e mensagens)
   EMPRESA_NOME: "Bella's Cabeleireiros",

@@ -1450,7 +1450,7 @@
                   <button class="btn-mini" data-conc="${a.id}">Concluir</button>
                   <button class="btn-mini" data-reag="${a.id}">Reagendar</button>
                   <button class="btn-mini perigo" data-canc="${a.id}">Cancelar</button>` : ''}
-                <a class="btn-mini" target="_blank" rel="noopener"
+                <a class="btn-mini" target="_blank" rel="noopener" data-zap-cliente
                    href="https://wa.me/55${U.digitos(a.telefone)}?text=${encodeURIComponent(`Olá ${a.nome_cliente}! Sobre seu agendamento na Bella's Cabeleireiros em ${U.dataBR(a.data)} às ${U.horaBR(a.horario)}...`)}">Zap</a>
               </div>
             </div>
