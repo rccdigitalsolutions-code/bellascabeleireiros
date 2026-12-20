@@ -24,9 +24,8 @@
       div.querySelector('span').textContent = mensagem;
       estante.appendChild(div);
       setTimeout(() => {
-        div.style.opacity = '0';
-        div.style.transition = 'opacity .4s';
-        setTimeout(() => div.remove(), 420);
+        div.classList.add('saindo');
+        setTimeout(() => div.remove(), 320);
       }, 3600);
     };
   }

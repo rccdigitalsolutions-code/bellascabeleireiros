@@ -26,9 +26,8 @@
     div.querySelector('span').textContent = mensagem;
     estante.appendChild(div);
     setTimeout(() => {
-      div.style.opacity = '0';
-      div.style.transition = 'opacity .4s';
-      setTimeout(() => div.remove(), 420);
+      div.classList.add('saindo');
+      setTimeout(() => div.remove(), 320);
     }, 4200);
   };
 
@@ -54,7 +53,9 @@
      ETAPAS
      ==================================================================== */
   function mostrarPasso(n) {
+    const direcao = n >= S.passo ? 'frente' : 'tras';
     S.passo = n;
+    document.querySelector('.agendamento-grade')?.setAttribute('data-direcao', direcao);
     $$('.passo').forEach(p => p.classList.toggle('ativo', p.id === `passo-${n}`));
     $$('.etapa').forEach(li => {
       const num = Number(li.dataset.passo);

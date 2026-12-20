@@ -156,11 +156,22 @@
   align-items: start;
 }
 
-.passo { display: none; animation: surgir .45s var(--transicao); }
-.passo.ativo { display: block; }
+.passo { display: none; }
+.passo.ativo { display: block; animation: surgir .45s var(--ease-out); }
+/* Troca de etapa direcional: avancar entra pela direita, voltar pela esquerda */
+.agendamento-grade[data-direcao="frente"] .passo.ativo { animation-name: passo-frente; }
+.agendamento-grade[data-direcao="tras"] .passo.ativo { animation-name: passo-tras; }
 
 @keyframes surgir {
   from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes passo-frente {
+  from { opacity: 0; transform: translateX(30px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes passo-tras {
+  from { opacity: 0; transform: translateX(-30px); }
   to { opacity: 1; transform: none; }
 }
 
@@ -727,8 +738,11 @@
   align-items: center;
   gap: 10px;
   animation: toastEntrar .35s var(--transicao);
+  /* saida em transicao (nao keyframes): retargetavel se um novo toast chegar */
+  transition: opacity .28s var(--ease-out), transform .28s var(--ease-out);
   max-width: 100%;
 }
+.toast.saindo { opacity: 0; transform: translateY(-8px) scale(.97); }
 .toast svg { width: 18px; height: 18px; flex: none; color: var(--dourado); }
 .toast.sucesso { background: #1f7a44; }
 .toast.erro { background: #b3274a; }

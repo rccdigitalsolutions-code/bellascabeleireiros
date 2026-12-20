@@ -252,6 +252,18 @@
     if (e.target === lightbox) fecharLightbox();
   });
 
+  /* swipe no celular: arrastar para a esquerda/direita troca a foto */
+  let lbToqueX = null;
+  lightbox?.addEventListener('touchstart', e => {
+    lbToqueX = e.changedTouches[0].clientX;
+  }, { passive: true });
+  lightbox?.addEventListener('touchend', e => {
+    if (lbToqueX == null) return;
+    const dx = e.changedTouches[0].clientX - lbToqueX;
+    lbToqueX = null;
+    if (Math.abs(dx) > 50) navegarLightbox(dx < 0 ? 1 : -1);
+  }, { passive: true });
+
   /* ------------------------------------------- SLIDER DO HERO */
   const btnAnterior = $('#hero-anterior');
   const btnProximo = $('#hero-proximo');
