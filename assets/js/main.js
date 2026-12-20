@@ -11,8 +11,19 @@
 
   /* ------------------------------------------------- CABECALHO FIXO */
   const cabecalho = $('#cabecalho');
+  let ultimoY = window.scrollY;
   const aoRolar = () => {
-    if (cabecalho) cabecalho.classList.toggle('sombra', window.scrollY > 12);
+    const y = window.scrollY;
+    if (cabecalho) {
+      cabecalho.classList.toggle('sombra', y > 12);
+      // some descendo, aparece subindo (nunca perto do topo nem com menu aberto)
+      if (y > 320 && y > ultimoY + 4 && !menuMobile?.classList.contains('aberto')) {
+        cabecalho.classList.add('escondido');
+      } else if (y < ultimoY - 4 || y < 320) {
+        cabecalho.classList.remove('escondido');
+      }
+    }
+    ultimoY = y;
     destacarMenu();
   };
   window.addEventListener('scroll', aoRolar, { passive: true });
@@ -23,6 +34,7 @@
   const btnFechar = $('#fechar-menu');
 
   function abrirMenu() {
+    cabecalho?.classList.remove('escondido');
     menuMobile.classList.add('aberto');
     btnAbrir.classList.add('aberto');
     btnAbrir.setAttribute('aria-expanded', 'true');

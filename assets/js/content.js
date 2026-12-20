@@ -28,6 +28,9 @@
       <strong>${U.escapar(titulo)}</strong>${U.escapar(texto || '')}
     </div>`;
 
+  /* Onda de entrada dos cards: atraso 0 / 60 / 120 / 180ms (stagger do design system) */
+  const onda = i => ['', ' atraso-1', ' atraso-2', ' atraso-3'][i % 4];
+
   const ocultar = id => {
     const el = document.getElementById(id);
     if (el) el.hidden = true;
@@ -308,7 +311,7 @@
       return;
     }
 
-    grade.innerHTML = DADOS.servicos.map(s => {
+    grade.innerHTML = DADOS.servicos.map((s, i) => {
       const preco = U.linhaPreco(s.preco, s.preco_tipo);
       const duracao = s.duracao_min
         ? `<span class="card-duracao"><svg aria-hidden="true"><use href="#i-relogio"></use></svg>${s.duracao_min} min</span>` : '';
@@ -317,7 +320,7 @@
         : `<div style="width:100%;height:100%;display:grid;place-items:center;color:#C75B7A"><svg style="width:54px;height:54px" aria-hidden="true"><use href="#i-tesoura"></use></svg></div>`;
 
       return `
-        <article class="card-servico reveal">
+        <article class="card-servico reveal${onda(i)}">
           <div class="card-servico-imagem">
             ${imagem}
             ${s.categoria_nome ? `<span class="badge">${U.escapar(s.categoria_nome)}</span>` : ''}
@@ -369,7 +372,7 @@
     const grade = $('#grade-profissionais');
     if (!grade) return;
 
-    grade.innerHTML = DADOS.profissionais.map(f => {
+    grade.innerHTML = DADOS.profissionais.map((f, i) => {
       const nomes = (f.servico_ids || [])
         .map(id => (DADOS.servicos.find(s => s.id === id) || {}).nome)
         .filter(Boolean);
@@ -379,7 +382,7 @@
         : `<div style="width:100%;height:100%;display:grid;place-items:center;color:#C75B7A"><svg style="width:64px;height:64px" aria-hidden="true"><use href="#i-usuarios"></use></svg></div>`;
 
       return `
-        <article class="card-profissional reveal">
+        <article class="card-profissional reveal${onda(i)}">
           <div class="card-profissional-foto">
             ${foto}
             <span class="card-profissional-status${f.disponivel ? '' : ' indisponivel'}"><i></i>${f.disponivel ? 'Disponível' : 'Indisponível'}</span>
@@ -415,7 +418,7 @@
     DADOS.galeriaEspaco = imagens;
 
     grade.innerHTML = imagens.map((img, i) => `
-      <button class="item-galeria reveal" data-indice="${i}" type="button" aria-label="Ampliar: ${U.escapar(img.titulo)}">
+      <button class="item-galeria reveal${onda(i)}" data-indice="${i}" type="button" aria-label="Ampliar: ${U.escapar(img.titulo)}">
         <img src="${U.escapar(img.imagem_url)}" alt="${U.escapar(img.descricao || img.titulo || 'Foto do salão Bella\'s Cabeleireiros')}" loading="lazy">
         <span class="item-galeria-legenda">
           <b>${U.escapar(img.titulo)}</b>
@@ -501,10 +504,10 @@
         ? imagens
         : imagens.filter(i => i.categoria === categoria);
 
-      grade.innerHTML = lista.map(img => {
+      grade.innerHTML = lista.map((img, pos) => {
         const indice = imagens.indexOf(img);
         return `
-          <button class="item-galeria" data-indice="${indice}" type="button" aria-label="Ampliar: ${U.escapar(img.titulo)}">
+          <button class="item-galeria reveal${onda(pos)}" data-indice="${indice}" type="button" aria-label="Ampliar: ${U.escapar(img.titulo)}">
             <img src="${U.escapar(img.imagem_url)}" alt="${U.escapar(img.descricao || img.titulo || 'Trabalho realizado no Bella\'s Cabeleireiros')}" loading="lazy">
             <span class="item-galeria-legenda">
               <b>${U.escapar(img.titulo)}</b>
@@ -512,6 +515,9 @@
             </span>
           </button>`;
       }).join('') || vazio('Nenhum trabalho nesta categoria', 'Escolha outra categoria.');
+
+      // os cards recriados no filtro precisam voltar para a fila do reveal
+      window.observarReveal?.();
 
       $$('.item-galeria', grade).forEach(btn => {
         btn.addEventListener('click', () => {
@@ -554,14 +560,14 @@
     // a secao vem com "hidden" no HTML: libera quando ha avaliacoes reais
     document.getElementById('avaliacoes')?.removeAttribute('hidden');
 
-    grade.innerHTML = avaliacoes.map(a => {
+    grade.innerHTML = avaliacoes.map((a, i) => {
       const iniciais = a.nome.split(' ').map(p => p[0]).slice(0, 2).join('').toUpperCase();
       const avatar = a.foto_url
         ? `<span class="card-avaliacao-avatar"><img src="${U.escapar(a.foto_url)}" alt="Foto de ${U.escapar(a.nome)}" loading="lazy"></span>`
         : `<span class="card-avaliacao-avatar" aria-hidden="true">${U.escapar(iniciais)}</span>`;
 
       return `
-        <article class="card-avaliacao reveal">
+        <article class="card-avaliacao reveal${onda(i)}">
           <div class="card-avaliacao-estrelas" role="img" aria-label="Nota ${a.nota} de 5 estrelas">${U.estrelas(a.nota)}</div>
           <p>${U.escapar(a.comentario)}</p>
           <div class="card-avaliacao-autor">
@@ -611,7 +617,7 @@
     const grade = $('#grade-produtos');
     if (!grade) return;
 
-    grade.innerHTML = DADOS.produtos.map(p => {
+    grade.innerHTML = DADOS.produtos.map((p, i) => {
       const esgotado = p.disponibilidade === 'esgotado';
       const promocao = p.preco_promocional != null && p.preco_promocional < p.preco;
       const imagem = p.imagem_url
@@ -619,7 +625,7 @@
         : `<div style="width:100%;height:100%;display:grid;place-items:center;color:#C75B7A"><svg style="width:54px;height:54px" aria-hidden="true"><use href="#i-sacola"></use></svg></div>`;
 
       return `
-        <article class="card-produto reveal">
+        <article class="card-produto reveal${onda(i)}">
           ${promocao ? '<span class="card-produto-promo">Oferta</span>' : ''}
           <div class="card-produto-imagem">${imagem}</div>
           <div class="card-produto-corpo">

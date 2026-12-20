@@ -37,6 +37,14 @@
 }
 .pagina-topo .container { position: relative; z-index: 2; }
 
+/* Entrada do cabecalho de pagina: uma onda curta, so com movimento permitido */
+@media (prefers-reduced-motion: no-preference) {
+  .pagina-topo .migalhas { animation: hero-entra 480ms var(--ease-out) both; }
+  .pagina-topo .eyebrow { animation: hero-entra 520ms var(--ease-out) 80ms both; }
+  .pagina-topo h1 { animation: hero-entra 560ms var(--ease-out) 160ms both; }
+  .pagina-topo p { animation: hero-entra 560ms var(--ease-out) 240ms both; }
+}
+
 .migalhas {
   display: flex;
   align-items: center;
@@ -84,6 +92,18 @@
   height: 2px;
   background: rgba(33, 23, 25, .1);
   z-index: 0;
+}
+/* Preenchimento progressivo da linha conforme o usuario avanca (10 etapas) */
+.etapas::after {
+  content: "";
+  position: absolute;
+  top: 19px; left: 6%;
+  width: calc(var(--progresso, 0) * 1%);
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--dourado), var(--rosa-queimado));
+  z-index: 0;
+  transition: width .45s var(--ease-drawer);
 }
 .etapa {
   position: relative;
@@ -756,6 +776,7 @@
   .etapas { gap: 2px; }
   .etapa-numero { width: 30px; height: 30px; font-size: .74rem; }
   .etapas::before { top: 14px; }
+  .etapas::after { top: 14px; }
   .etapa-rotulo { display: none; font-size: .58rem; letter-spacing: .04em; }
   .etapa.ativa .etapa-rotulo { display: block; }
   .etapa-concluido-rotulo { display: none; }

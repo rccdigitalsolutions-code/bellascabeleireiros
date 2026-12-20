@@ -61,6 +61,9 @@
       li.classList.toggle('ativa', num === n);
       li.classList.toggle('concluida', num < n);
     });
+    // linha de progresso do stepper: do inicio (6%) ate o centro do passo atual
+    document.getElementById('etapas')
+      ?.style.setProperty('--progresso', (6 + ((n - 0.5) / 10) * 88).toFixed(1));
     window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     const painel = $(`#passo-${n} h2`);
     if (painel) painel.setAttribute('tabindex', '-1'), painel.focus({ preventScroll: true });
@@ -632,6 +635,9 @@
   }
 
   async function iniciar() {
+    // linha de progresso do stepper desde o passo 1
+    document.getElementById('etapas')
+      ?.style.setProperty('--progresso', (6 + ((S.passo - 0.5) / 10) * 88).toFixed(1));
     if (!window.SB) {
       $('#lista-categorias').innerHTML = `<div class="vazio" style="grid-column:1/-1">
         <strong>Sem conexão com o banco</strong>Recarregue a página em alguns instantes.</div>`;
