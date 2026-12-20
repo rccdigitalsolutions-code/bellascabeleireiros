@@ -562,7 +562,7 @@
 
       return `
         <article class="card-avaliacao reveal">
-          <div class="card-avaliacao-estrelas" aria-label="Nota ${a.nota} de 5 estrelas">${U.estrelas(a.nota)}</div>
+          <div class="card-avaliacao-estrelas" role="img" aria-label="Nota ${a.nota} de 5 estrelas">${U.estrelas(a.nota)}</div>
           <p>${U.escapar(a.comentario)}</p>
           <div class="card-avaliacao-autor">
             ${avatar}
