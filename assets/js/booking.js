@@ -61,7 +61,7 @@
       li.classList.toggle('ativa', num === n);
       li.classList.toggle('concluida', num < n);
     });
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     const painel = $(`#passo-${n} h2`);
     if (painel) painel.setAttribute('tabindex', '-1'), painel.focus({ preventScroll: true });
   }
@@ -502,6 +502,7 @@
     const btn = $('#confirmar-agendamento');
     if (btn.disabled) return;
     btn.disabled = true;
+    btn.setAttribute('aria-busy', 'true');
     btn.textContent = 'Confirmando...';
 
     try {
@@ -534,6 +535,7 @@
       window.bellaToast('Falha de conexão. Verifique sua internet e tente novamente.', 'erro');
     } finally {
       btn.disabled = false;
+      btn.removeAttribute('aria-busy');
       btn.textContent = 'Confirmar agendamento';
     }
   });

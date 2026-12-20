@@ -108,6 +108,7 @@
     if (btn.disabled) return;
 
     btn.disabled = true;
+    btn.setAttribute('aria-busy', 'true');
     const textoOriginal = btn.textContent;
     btn.textContent = 'Enviando pedido...';
 
@@ -166,6 +167,7 @@
       window.bellaToast('Falha de conexão. Tente novamente.', 'erro');
     } finally {
       btn.disabled = false;
+      btn.removeAttribute('aria-busy');
       btn.textContent = textoOriginal;
     }
   });

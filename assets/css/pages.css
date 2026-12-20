@@ -174,14 +174,21 @@
   padding: 20px;
   cursor: pointer;
   text-align: left;
-  transition: all .3s var(--transicao);
+  transition:
+    transform var(--dur-press) var(--ease-out),
+    border-color var(--dur-ui) var(--ease-out),
+    box-shadow var(--dur-ui) var(--ease-out),
+    background-color var(--dur-ui) var(--ease-out);
   display: flex;
   flex-direction: column;
   gap: 8px;
   font-family: inherit;
   overflow: hidden;
 }
-.opcao:hover { border-color: var(--rosa-queimado); transform: translateY(-4px); box-shadow: var(--sombra-suave); }
+.opcao:active { transform: scale(.98); }
+@media (hover: hover) and (pointer: fine) {
+  .opcao:hover { border-color: var(--rosa-queimado); transform: translateY(-4px); box-shadow: var(--sombra-suave); }
+}
 .opcao.selecionada {
   border-color: var(--rosa-queimado);
   background: linear-gradient(180deg, rgba(248, 227, 231, .5), #fff);
@@ -213,7 +220,7 @@
   color: var(--rosa-escuro);
   font-weight: 600;
 }
-.opcao-cargo { font-size: .74rem; text-transform: uppercase; letter-spacing: .1em; color: var(--rosa-queimado); font-weight: 600; }
+.opcao-cargo { font-size: .74rem; text-transform: uppercase; letter-spacing: .1em; color: var(--rosa-escuro); font-weight: 600; }
 
 /* ------------------------------------------------------------ CALENDARIO */
 .calendario {

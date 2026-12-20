@@ -71,7 +71,7 @@
     // alterna a visao
     $('#painel-carrinho').hidden = true;
     $('#painel-comprovante').hidden = false;
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   }
 
   function montarMensagemZap(c) {
@@ -119,7 +119,7 @@
     dadosAtuais = null;
     $('#painel-comprovante').hidden = true;
     $('#painel-carrinho').hidden = false;
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   });
 
   $('#comprovante-zap')?.addEventListener('click', () => {

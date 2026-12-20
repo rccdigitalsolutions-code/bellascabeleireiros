@@ -28,7 +28,15 @@
       <strong>${U.escapar(titulo)}</strong>${U.escapar(texto || '')}
     </div>`;
 
-  const ocultar = id => { const el = document.getElementById(id); if (el) el.hidden = true; };
+  const ocultar = id => {
+    const el = document.getElementById(id);
+    if (el) el.hidden = true;
+    // evita ancora morta: some tambem com os links que apontam para a secao
+    document.querySelectorAll(`a[href="#${id}"]`).forEach(a => {
+      const item = a.closest('.menu li') || a.closest('.rodape-lista li') || a;
+      item.hidden = true;
+    });
+  };
 
   /* ======================================================================
      1. CONFIGURACOES DA EMPRESA E DO SITE
@@ -260,6 +268,8 @@
     function anterior() { mostrar(indice - 1); reiniciar(); }
     function reiniciar() {
       clearInterval(timer);
+      // quem prefere menos movimento nao recebe troca automatica de banner
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       timer = setInterval(() => mostrar(indice + 1), 7000);
     }
 

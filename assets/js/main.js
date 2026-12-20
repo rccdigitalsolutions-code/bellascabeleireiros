@@ -188,6 +188,8 @@
     let atual = 'inicio';
     const limite = window.scrollY + 160;
     secoes.forEach(sec => {
+      // secao oculta (hidden) tem offsetTop 0 e sequestrava o destaque
+      if (sec.hidden || !sec.getClientRects().length) return;
       if (sec.offsetTop <= limite) atual = sec.id;
     });
     linksMenu.forEach(a => {
@@ -282,13 +284,16 @@
   });
 
   /* ------------------------------------------- ROLAGEM SUAVE */
+  const semMovimento = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.addEventListener('click', e => {
     const link = e.target.closest('a[href^="#"]');
     if (!link) return;
-    const alvo = document.querySelector(link.getAttribute('href'));
+    const href = link.getAttribute('href');
+    if (!href || href === '#' || href.length < 2) return; // evita querySelector('#') lancar erro
+    const alvo = document.querySelector(href);
     if (!alvo) return;
     e.preventDefault();
-    alvo.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    alvo.scrollIntoView({ behavior: semMovimento() ? 'auto' : 'smooth', block: 'start' });
     // a URL permanece limpa: sem gravar o # da secao, um reload volta ao topo
   });
 })();
