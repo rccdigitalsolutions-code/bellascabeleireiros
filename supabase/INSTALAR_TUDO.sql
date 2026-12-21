@@ -1573,8 +1573,10 @@ begin
   end loop;
 
   -- apaga na ordem inversa das dependencias
+  -- ("where true" e exigido pelo pg-safeupdate do Supabase: DELETE sem WHERE
+  --  e recusado com erro 21000 mesmo dentro de funcoes SQL)
   foreach v_t in array v_tabelas loop
-    execute format('delete from public.%I', v_t);
+    execute format('delete from public.%I where true', v_t);
   end loop;
 
   -- regrava na ordem correta das dependencias

@@ -23,7 +23,7 @@ Guia completo para colocar o site no ar, do zero.
    - **service_role secret** → só para a Vercel, nunca no navegador.
 
 > Alternativa: em vez do script único, rode as migrations na ordem
-> `supabase/migrations/001 … 006`.
+> `supabase/migrations/001 … 007`.
 
 ---
 
