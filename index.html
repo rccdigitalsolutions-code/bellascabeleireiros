@@ -28,13 +28,13 @@
   <meta name="twitter:image" content="https://SEU-DOMINIO.com.br/assets/img/hero-salon.jpg">
 
   <!-- Favicon -->
-  <link rel="icon" type="image/png" href="/assets/favicon.png">
-  <link rel="apple-touch-icon" href="/assets/favicon.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png">
+  <link rel="apple-touch-icon" href="/assets/favicon-180.png">
 
   <!-- ========================= FONTES ========================= -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,400&family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,600&display=swap" rel="stylesheet">
 
   <!-- Marca que o JS esta ativo: o CSS so esconde blocos .reveal com .js -->
   <script>document.documentElement.classList.add('js');</script>
@@ -115,7 +115,7 @@
 <header class="cabecalho" id="cabecalho">
   <div class="container">
     <a class="logo" href="#inicio" aria-label="Bella's Cabeleireiros - Página inicial">
-      <img src="/assets/logo-bella-claro.png" alt="Bella's Cabeleireiros" width="220" height="52" id="logo-cabecalho">
+      <img src="/assets/logo-bella-claro.webp" alt="Bella's Cabeleireiros" width="150" height="52" id="logo-cabecalho">
     </a>
 
     <nav class="menu" id="menu-principal" aria-label="Navegação principal">
@@ -186,7 +186,7 @@
   <section class="hero" id="inicio" aria-label="Destaque">
     <div id="hero-slides">
       <div class="hero-slide ativo">
-        <img src="/assets/img/hero-salon.jpg" alt="Salão de beleza Bella's Cabeleireiros em Botucatu" fetchpriority="high">
+        <img src="/assets/img/hero-salon.webp" alt="Salão de beleza Bella's Cabeleireiros em Botucatu" width="1920" height="1080" fetchpriority="high">
         <div class="container">
           <div class="hero-conteudo">
             <span class="hero-olho">Bella's Cabeleireiros · Botucatu/SP</span>
@@ -241,10 +241,10 @@
       <div class="sobre-grade">
         <div class="sobre-imagens reveal">
           <div class="sobre-imagens-principal">
-            <img id="sobre-img-1" src="/assets/img/sobre-1.jpg" alt="Profissional cuidando dos cabelos de uma cliente no salão Bella's" loading="lazy">
+            <img id="sobre-img-1" src="/assets/img/sobre-1.webp" alt="Profissional cuidando dos cabelos de uma cliente no salão Bella's" width="1000" height="1250" loading="lazy">
           </div>
           <div class="sobre-imagens-secundaria">
-            <img id="sobre-img-2" src="/assets/img/sobre-2.jpg" alt="Estação de atendimento do salão Bella's Cabeleireiros" loading="lazy">
+            <img id="sobre-img-2" src="/assets/img/sobre-2.webp" alt="Estação de atendimento do salão Bella's Cabeleireiros" width="1000" height="1250" loading="lazy">
           </div>
           <div class="sobre-selo"><b>50+</b><span>Anos de história</span></div>
         </div>
@@ -280,7 +280,7 @@
   <section class="secao fundo-blush" id="promocao" aria-label="Chamada para agendamento">
     <div class="container">
       <div class="banner-promo reveal" id="banner-promo">
-        <img src="/assets/img/promo-banner.jpg" alt="Ambiente elegante do salão Bella's Cabeleireiros" loading="lazy">
+        <img src="/assets/img/promo-banner.webp" alt="Ambiente elegante do salão Bella's Cabeleireiros" width="1800" height="900" loading="lazy">
         <div class="banner-promo-conteudo">
           <span class="eyebrow">Para você</span>
           <h2>Seu Momento de Beleza Merece Atenção Especial!</h2>
@@ -388,13 +388,14 @@
         </div>
 
         <div class="contato-mapa reveal">
-          <iframe
-            id="mapa-frame"
-            src="https://www.google.com/maps?q=Rua%20Dr.%20J%C3%BAlio%20Prestes%2C%20251%20-%20Alto%2C%20Botucatu%20-%20SP%2C%2018600-220&output=embed"
-            title="Localização do Bella's Cabeleireiros no Google Maps"
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"
-            allowfullscreen></iframe>
+          <!-- Fachada: o iframe do Google Maps so carrega quando o usuario pede -->
+          <button class="mapa-facade" id="mapa-facade" type="button"
+            aria-label="Carregar mapa interativo do salão Bella's Cabeleireiros no Google Maps">
+            <svg aria-hidden="true"><use href="#i-local"></use></svg>
+            <strong>Bella's Cabeleireiros</strong>
+            <span>Rua Dr. Júlio Prestes, 251 - Alto · Botucatu/SP</span>
+            <em>Carregar mapa</em>
+          </button>
         </div>
       </div>
     </div>
@@ -406,7 +407,7 @@
   <div class="container">
     <div class="rodape-grade">
       <div>
-        <img class="rodape-logo" src="/assets/logo-bella-claro.png" alt="Bella's Cabeleireiros" width="200" height="58">
+        <img class="rodape-logo" src="/assets/logo-bella-claro.webp" alt="Bella's Cabeleireiros" width="167" height="58">
         <p id="rodape-descricao">Mais de 50 anos cuidando da beleza e da autoestima de Botucatu/SP.</p>
         <div class="rodape-redes">
           <a href="https://www.instagram.com/bellas_cabeleireiros/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg aria-hidden="true"><use href="#i-instagram"></use></svg></a>

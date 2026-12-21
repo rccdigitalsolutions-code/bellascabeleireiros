@@ -1328,6 +1328,43 @@ p { margin: 0 0 1em; }
   background: var(--rosa-blush);
 }
 .contato-mapa iframe { width: 100%; height: 100%; min-height: 430px; border: 0; display: block; filter: saturate(.92); }
+/* Fachada do mapa: corta o JS do Google Maps ate o clique (economia de main-thread) */
+.mapa-facade {
+  width: 100%;
+  min-height: 430px;
+  border: 0;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 40px 24px;
+  text-align: center;
+  font-family: var(--fonte-ui);
+  color: var(--preto);
+  background:
+    radial-gradient(560px 300px at 50% 30%, rgba(255, 255, 255, .78), transparent 70%),
+    linear-gradient(150deg, var(--rosa-blush), var(--rosa-claro));
+  transition: transform var(--dur-ui) var(--ease-out);
+}
+.mapa-facade svg { width: 52px; height: 52px; color: var(--rosa-escuro); }
+.mapa-facade strong { font-family: var(--fonte-titulo); font-size: 1.3rem; font-weight: 600; }
+.mapa-facade span { color: var(--cinza); font-size: .9rem; }
+.mapa-facade em {
+  margin-top: 10px;
+  font-style: normal;
+  font-size: .76rem;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: #fff;
+  background: var(--rosa-botao);
+  padding: 11px 26px;
+  border-radius: var(--raio-botao);
+}
+.mapa-facade:active { transform: scale(.985); }
+@media (prefers-reduced-motion: reduce) { .mapa-facade { transition: none; } }
 
 /* -------------------------------------------------------- 16. RODAPE */
 .rodape {

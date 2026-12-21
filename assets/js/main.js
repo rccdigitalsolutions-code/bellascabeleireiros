@@ -320,4 +320,18 @@
     alvo.scrollIntoView({ behavior: semMovimento() ? 'auto' : 'smooth', block: 'start' });
     // a URL permanece limpa: sem gravar o # da secao, um reload volta ao topo
   });
+
+  /* ------------------------------------------- FACHADA DO MAPA */
+  /* O iframe do Google Maps so e criado no clique: na carga inicial a pagina
+     nao puxa o JS pesado do Maps (economia de main-thread e de dados). */
+  document.getElementById('mapa-facade')?.addEventListener('click', function () {
+    const iframe = document.createElement('iframe');
+    iframe.id = 'mapa-frame';
+    iframe.src = 'https://www.google.com/maps?q=Rua%20Dr.%20J%C3%BAlio%20Prestes%2C%20251%20-%20Alto%2C%20Botucatu%20-%20SP%2C%2018600-220&output=embed';
+    iframe.title = "Localização do Bella's Cabeleireiros no Google Maps";
+    iframe.loading = 'lazy';
+    iframe.referrerPolicy = 'no-referrer-when-downgrade';
+    iframe.allowFullscreen = true;
+    this.replaceWith(iframe);
+  });
 })();
