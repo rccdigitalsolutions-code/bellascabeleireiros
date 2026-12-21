@@ -91,11 +91,11 @@ export async function exigirAdmin(req, res) {
 
   const { data: perfil } = await sb
     .from('usuarios_perfis')
-    .select('papel, nome')
+    .select('role, nome')
     .eq('id', data.user.id)
     .maybeSingle();
 
-  if (!perfil || perfil.papel !== 'admin') {
+  if (!perfil || perfil.role !== 'admin') {
     json(res, 403, { erro: 'Acesso restrito a administradores.' });
     return null;
   }
