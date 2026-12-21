@@ -45,7 +45,7 @@ funções serverless).
 │   └── js/receipt.js             # Comprovante (HTML, impressão, PNG)
 ├── supabase/
 │   ├── INSTALAR_TUDO.sql         # Script único (executado no Supabase)
-│   └── migrations/               # 001 a 006, caso prefira rodar uma a uma
+│   └── migrations/               # 001 a 007, caso prefira rodar uma a uma
 ├── scripts/preparar_assets.py    # Gera logos, favicon e placeholders
 ├── vercel.json                   # cleanUrls, rewrites e headers
 ├── .env.example                  # Variáveis de ambiente
