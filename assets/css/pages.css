@@ -533,6 +533,9 @@
 #detalhe-sucesso > div:nth-child(4) { animation-delay: 260ms; }
 #detalhe-sucesso > div:nth-child(5) { animation-delay: 300ms; }
 #detalhe-sucesso > div:nth-child(6) { animation-delay: 340ms; }
+#detalhe-sucesso > div:nth-child(7) { animation-delay: 380ms; }
+#detalhe-sucesso > div:nth-child(8) { animation-delay: 420ms; }
+#detalhe-sucesso > div:nth-child(9) { animation-delay: 460ms; }
 @keyframes linha-entra { from { opacity: 0; transform: translateY(6px); } }
 .confirmacao { text-align: center; max-width: 640px; margin-inline: auto; }
 .confirmacao h2 { font-size: 2rem; }
