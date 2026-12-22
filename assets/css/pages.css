@@ -524,6 +524,16 @@
   animation: surgir .6s var(--transicao);
 }
 .confirmacao-icone svg { width: 46px; height: 46px; color: #fff; }
+/* Fase 5 - as linhas de dados do sucesso chegam em cascata (lista rara,
+   40ms entre elas; o painel e o icone ja entram com surgir) */
+#detalhe-sucesso > div { animation: linha-entra 260ms var(--ease-out) both; }
+#detalhe-sucesso > div:nth-child(1) { animation-delay: 140ms; }
+#detalhe-sucesso > div:nth-child(2) { animation-delay: 180ms; }
+#detalhe-sucesso > div:nth-child(3) { animation-delay: 220ms; }
+#detalhe-sucesso > div:nth-child(4) { animation-delay: 260ms; }
+#detalhe-sucesso > div:nth-child(5) { animation-delay: 300ms; }
+#detalhe-sucesso > div:nth-child(6) { animation-delay: 340ms; }
+@keyframes linha-entra { from { opacity: 0; transform: translateY(6px); } }
 .confirmacao { text-align: center; max-width: 640px; margin-inline: auto; }
 .confirmacao h2 { font-size: 2rem; }
 .confirmacao .detalhe {
@@ -658,6 +668,10 @@
   display: flex;
   flex-direction: column;
 }
+/* Fase 5 - o comprovante "chega" em vez de teleportar (entrada da conclusao
+   do pedido; mesma linguagem do painel do agendamento) */
+.comprovante-caixa.entra-painel { animation: painel-entra 320ms var(--ease-out) both; }
+@keyframes painel-entra { from { opacity: 0; transform: scale(.96); } }
 .comprovante-topo {
   background: linear-gradient(135deg, var(--preto), #3d272d);
   color: #fff;

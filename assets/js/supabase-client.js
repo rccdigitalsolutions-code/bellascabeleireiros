@@ -259,11 +259,18 @@ window.bellaUtil = {
 
   atualizarBadgeCarrinho() {
     const n = window.bellaUtil.contarCarrinho();
-    document.querySelectorAll('[data-carrinho-badge]').forEach(el => {
-      el.textContent = n > 0 ? `(${n})` : '';
-    });
-    const topo = document.getElementById('carrinho-contagem-topo');
-    if (topo) topo.textContent = n > 0 ? `(${n})` : '';
+    const novo = n > 0 ? `(${n})` : '';
+    // Fase 5: pop de feedback so quando o numero muda (transform, 200ms)
+    const aplicar = (el, valor) => {
+      if (!el || el.textContent === valor) return;
+      el.textContent = valor;
+      if (!valor) return;
+      el.classList.remove('badge-pop');
+      void el.offsetWidth; // reinicia a animacao
+      el.classList.add('badge-pop');
+    };
+    document.querySelectorAll('[data-carrinho-badge]').forEach(el => aplicar(el, novo));
+    aplicar(document.getElementById('carrinho-contagem-topo'), novo);
   }
 };
 

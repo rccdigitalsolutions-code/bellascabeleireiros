@@ -71,6 +71,13 @@
     // alterna a visao
     $('#painel-carrinho').hidden = true;
     $('#painel-comprovante').hidden = false;
+    // Fase 5: entrada do comprovante (reinicia a animacao se reabrir)
+    const caixa = document.querySelector('#painel-comprovante .comprovante-caixa');
+    if (caixa) {
+      caixa.classList.remove('entra-painel');
+      void caixa.offsetWidth;
+      caixa.classList.add('entra-painel');
+    }
     window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   }
 

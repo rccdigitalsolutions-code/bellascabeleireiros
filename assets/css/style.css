@@ -1616,14 +1616,37 @@ p { margin: 0 0 1em; }
   .grade-servicos, .grade-profissionais, .grade-produtos { grid-template-columns: 1fr; }
 }
 
+/* ==========================================================================
+   FASE 5 - ENTRADAS E TRANSICOES (find-animation-opportunities)
+   --------------------------------------------------------------------------
+   1) View Transitions transversais: toda navegacao entre paginas ganha uma
+      ponte (fade de saida 180ms + entrada 240ms) em vez do flash branco do
+      reload. Quem nao suporta, continua igual hoje (zero custo).
+   2) Badge do carrinho: pop de feedback ao mudar a contagem (só transform).
+   ========================================================================== */
+
+/* 1) Transicao entre documentos (suportado em Chrome/Edge; ignorado onde nao existe) */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: vt-sai 180ms var(--ease-in-out) both; }
+::view-transition-new(root) { animation: vt-entra 240ms var(--ease-out) both; }
+@keyframes vt-sai { to { opacity: 0; } }
+@keyframes vt-entra { from { opacity: 0; } }
+
+/* 2) Pop do badge do carrinho: confirmacao de que o clique foi ouvido */
+.badge-pop { display: inline-block; animation: badge-pop 200ms var(--ease-out); }
+@keyframes badge-pop { 50% { transform: scale(1.14); } }
+
 /* Acessibilidade: respeita preferencia de menos movimento */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after {
     animation-duration: .01ms !important;
+    animation-delay: 0ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: .01ms !important;
     transition-delay: 0ms !important;
   }
   .js .reveal { opacity: 1; transform: none; }
+  /* a transicao entre paginas vira troca instantanea */
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none !important; }
 }
