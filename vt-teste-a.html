@@ -1,0 +1,12 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>VT teste A</title>
+<style>
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: vt-sai 180ms ease both; }
+::view-transition-new(root) { animation: vt-entra 240ms ease both; }
+@keyframes vt-sai { to { opacity: 0; } }
+@keyframes vt-entra { from { opacity: 0; } }
+</style></head>
+<body style="font-family:system-ui;padding:40px">
+<h1>VT teste A</h1><a href="/vt-teste-b">Ir para B</a>
+<script>window.addEventListener('pageswap', e => console.log('SWAP vt=' + !!e.viewTransition));</script>
+</body></html>
